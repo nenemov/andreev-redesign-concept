@@ -614,6 +614,26 @@ dialog::backdrop{background:rgba(9,9,10,.94)}
   .tag,.hint,.name small{opacity:1}
   .name span{clip-path:none}
 }
+/* телефон: фото в распор, края растворяются в фон, как у портрета врача */
+@media (max-width:900px){
+  .pt-stage{width:100vw;max-width:none;padding:0;justify-self:center;margin:0 calc(50% - 50vw)}
+  .pt-stage::before{content:'';position:absolute;z-index:0;left:-10%;right:-10%;top:-6%;bottom:6%;pointer-events:none;filter:blur(46px);opacity:.7;background:radial-gradient(46% 38% at 22% 30%,var(--g1a,#c9ad86),transparent 72%),radial-gradient(48% 40% at 80% 36%,var(--g2a,#7f8fb8),transparent 74%)}
+  .pt-deck{z-index:1;aspect-ratio:3/4.5}
+  .pt-card{border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+  .pt-card .pt-media,.pt-card .pt-grade,.pt-card .pt-grain{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.3) 6%,rgba(0,0,0,.75) 13%,#000 22%,#000 54%,rgba(0,0,0,.72) 70%,rgba(0,0,0,.3) 86%,transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.3) 6%,rgba(0,0,0,.75) 13%,#000 22%,#000 54%,rgba(0,0,0,.72) 70%,rgba(0,0,0,.3) 86%,transparent 100%)!important}
+  .pt-card::after{background:radial-gradient(130% 70% at 50% 42%,transparent 55%,rgba(9,9,10,.35) 100%),linear-gradient(to top,rgba(9,9,10,.55) 0%,transparent 40%)!important}
+  .pt-card .pt-media img,.pt-card .pt-media video{filter:sepia(.18) saturate(.82) contrast(1.04) brightness(.95)}
+  .fx-champagne .pt-grain{opacity:.3;background-size:120px 120px}
+  .pt-card.msg .pt-media,.pt-card.msg .pt-grade{-webkit-mask-image:none!important;mask-image:none!important}
+  .pt-card.msg .pt-media .ph img{inset:auto;left:50%;top:46%;width:auto;height:auto;max-width:calc(100% - var(--pad) * 2);max-height:80%;transform:translate(-50%,-50%);animation:none!important;border-radius:4px;box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+  .pt-card.msg::after{background:none!important}
+  .pt-segs{left:var(--pad);right:var(--pad);top:10px}
+  .pt-state{left:var(--pad)!important;top:24px!important}
+  .pt-snd{right:var(--pad)!important}
+  .pt-info{left:var(--pad)!important;bottom:6px!important}
+  .pt-pip{right:var(--pad)!important;bottom:8px!important}
+  .pt-veil{border-radius:0}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -998,7 +1018,7 @@ window.PT_VIDEO = {"25": "AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAEZBbW9vdg
     // телефон: лента — фото в центре крупно, соседние выглядывают по бокам меньше и тише
     const isMob = () => innerWidth <= 900;
     const place = (c, kk) => {
-      const a = Math.min(1, Math.abs(kk)), W = deck.offsetWidth, step = W * 0.78 + 12;
+      const a = Math.min(1, Math.abs(kk)), W = deck.offsetWidth, step = isMob() ? W * 0.9 : W * 0.78 + 12;
       c.style.transform = `translateX(${(kk * step).toFixed(1)}px) scale(${(1 - 0.22 * a).toFixed(3)})`;
       c.style.opacity = Math.max(0, 1 - Math.abs(kk) * 1.15).toFixed(3);
       c.style.filter = `brightness(${(1 - 0.55 * a).toFixed(3)}) saturate(${(1 - 0.35 * a).toFixed(3)})`;
