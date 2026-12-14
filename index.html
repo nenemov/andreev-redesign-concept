@@ -652,6 +652,9 @@ dialog::backdrop{background:rgba(9,9,10,.94)}
 }
 .demo-in{max-width:640px;margin-left:auto!important;margin-right:auto!important;text-align:center}
 .demo-text{text-wrap:balance}
+/* меньше воздуха между «Обо мне» и швом */
+.sec.about{padding-bottom:clamp(24px,4vw,72px)!important}
+@media (max-width:900px){.sec.about{padding-bottom:16px!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
